@@ -25,17 +25,17 @@
 
 ## 문제 2 회원가 (테스트 칸은 3단계에 채운다)
 
-코드 칸의 「새 파일」은 추천 방법 A가 만들 파일이다. 「공용」은 모든 화면이 실행하는 코드다.
+`catalog/pricing.py`는 이번 수정에서 만든 파일이다(회원가 계산과 할인율 읽기 한 벌). 「공용」은 모든 화면이 실행하는 코드다.
 
 | 기능 ID | 기능 | 코드(파일:함수) | 테스트(ID -> 이름) | 검증 기준 번호 |
 |---|---|---|---|---|
-| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/pricing.py(새 파일) | T-PRICING-001-FUNC-001 -> test_p1_basic_tier_sees_list_price_everywhere | P1 |
-| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/pricing.py(새 파일) | T-PRICING-002-FUNC-001 -> test_p2_gold_price_drops_under_ten_won | P2 |
+| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-001-FUNC-001 -> test_p1_basic_tier_sees_list_price_everywhere | P1 |
+| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-002-FUNC-001 -> test_p2_gold_price_drops_under_ten_won | P2 |
 | F-PRICING-003 | 줄 금액은 단가 x 수량이고, 합계는 줄 금액을 더한 값이다 | catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create | T-PRICING-003-FUNC-001 -> test_p3_line_is_unit_times_quantity_and_total_is_sum | P3 |
-| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | catalog/context_processors.py:member(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py(새 파일) | T-PRICING-004-FUNC-001 -> test_p4_banner_rate_matches_applied_rate | P4 |
-| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/pricing.py(새 파일) | T-PRICING-005-REG-001 -> test_c1_cart_unit_matches_detail_price | C1 |
-| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/context_processors.py:member(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py(새 파일) | T-PRICING-006-REG-001 -> test_g1_setting_change_reaches_all_five_screens | G1 |
-| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | catalog/shop_views.py<br>catalog/templatetags/member.py<br>catalog/context_processors.py(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py(새 파일) | T-PRICING-007-REG-001 -> test_g2_rate_read_from_setting_once_and_no_literals | G2 |
+| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | catalog/context_processors.py:member(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-004-FUNC-001 -> test_p4_banner_rate_matches_applied_rate | P4 |
+| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-005-REG-001 -> test_c1_cart_unit_matches_detail_price | C1 |
+| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다 | catalog/shop_views.py:product_detail<br>catalog/shop_views.py:cart_view<br>catalog/shop_views.py:order_create<br>catalog/templatetags/member.py:member_price<br>catalog/context_processors.py:member(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-006-REG-001 -> test_g1_setting_change_reaches_all_five_screens | G1 |
+| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다 | catalog/shop_views.py<br>catalog/templatetags/member.py<br>catalog/context_processors.py(공용)<br>templates/partials/header_extra.html(공용)<br>catalog/pricing.py:member_price, discount_rate | T-PRICING-007-REG-001 -> test_g2_rate_read_from_setting_once_and_no_literals | G2 |
 | F-COMMON-001 | 머리글에서 회원 등급을 고르면 이후 모든 화면에 그 등급이 적용된다(새 기능 후보) | catalog/shop_views.py:set_tier<br>catalog/context_processors.py:member(공용)<br>templates/partials/header_extra.html(공용) | | |
 | F-COMMON-002 | 머리글 메뉴에 담은 장바구니 개수가 보인다(새 기능 후보) | catalog/context_processors.py:member(공용) | | |
 
